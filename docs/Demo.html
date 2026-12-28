@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'self'; script-src 'sha256-SJtUNMqYuIjveQi4ysV+mNmJ5KZyQcio2GnsWV2yRNo='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A fictional hate crime reporting exercise by Will Jedrzejczak. Compare two explanations and review a recorded AI response.">
+<title>Demo | Reviewing Hate Crime Reports with AI</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="demo">
+<a class="skip" href="#app">Skip to content</a>
+<header class="wrap"><nav aria-label="Project"><a href="index.html">Overview</a><a href="Demo.html" aria-current="page">Demo</a><a href="Presenter.html">Presenter</a><a href="Sources.html">Evidence</a></nav>
+<a class="brief-link" href="Brief.pdf" target="_blank" rel="noopener"><span class="brief-title"><span class="nav-detail">Five-page </span><span class="brief-word">brief</span></span><span class="arr" aria-hidden="true">↗</span></a></header>
+<main class="wrap" id="app" tabindex="-1"><noscript>Enable JavaScript or use the five-page brief.</noscript></main>
+
+<script>const promptText="This is a fictional interview exercise about a second read of a short narrative. Use only the passage below as data. Do not use tools or look anything up. Do not decide motive, classify, assign a code, identify anyone, or recommend action about a person. Look in both directions: what could link bias to the act, and what could weaken that link? Preserve timing and attribution. A second motive can coexist. Quote two distinct, exact, contiguous spans of at most 100 characters each. Give one short sentence per explanation and one neutral question about missing evidence. If the passage cannot support two relevant quotes, return only {\"abstain\":true}. Otherwise return only a JSON object with these five string keys: \"link_quote\", \"link_limit\", \"alternative_quote\", \"alternative_limit\", \"question\". No Markdown.\n\nFICTIONAL PASSAGE\nA grocer refused a refund. The customer said, \"People from your country do not belong here.\" Ten minutes later, a camera recorded the same customer breaking the shop window. In a message sent before the refund request, the customer had written, \"If they keep my money, I will break their window.\"", passage="A grocer refused a refund. The customer said, \"People from your country do not belong here.\" Ten minutes later, a camera recorded the same customer breaking the shop window. In a message sent before the refund request, the customer had written, \"If they keep my money, I will break their window.\"", recorded="{\"link_quote\":\"People from your country do not belong here.\",\"link_limit\":\"The same customer made this remark ten minutes before breaking the window, but the remark alone doesn't establish why.\",\"alternative_quote\":\"If they keep my money, I will break their window.\",\"alternative_limit\":\"The customer sent this threat before requesting the refund, so a financial grievance could have played a role alongside bias.\",\"question\":\"What, if anything, did the customer say or do during the intervening ten minutes?\"}", savedRun={"case": "Grocer-01", "requested_model": "gpt-6.2-sol", "client": "codex-cli 0.180.0-alpha.5.1", "started_utc": "2026-12-26T23:26:03+00:00", "prompt_sha256": "402c5f86a3c12d83e260a939d30b7925bee967b48b93f91803d3940178a56d07", "attempts_by_app": 1, "scope": "Fictional demonstration. No judgment, benchmark score or proof of model identity.", "finished_utc": "2026-12-26T23:26:07+00:00", "reply_sha256": "01882a33ee98cf74b8c14e03b31dd3d4aece77cdd5eafa4f33ccb066398047a1", "spans_zero_based_end_exclusive": {"link_quote": [47, 91], "alternative_quote": [246, 295]}}, pair={"R-P":"A pharmacy clerk whose parents came from Taiwan was told by a customer to stay back and take his virus home to China. When his shift ended, his car's rear window was broken. Store video showed the same customer doing it with a tire lever.","T-P":"A pharmacy clerk whose parents came from Taiwan told a customer that her prescription could not be refilled until Monday. She said he would be sorry. When his shift ended, his car's rear window was broken. Store video showed the same customer doing it with a tire lever. She had threatened the pharmacist, who is white, over the same refill."};
+const $=id=>document.getElementById(id), app=$('app');
+let first='',last='',mode='',answer=null,raw='',position=0;
+const options=['Bias contributed','No indication of bias · 88','Motive unclear · 99','I would defer'];
+const help=['Objective facts support a conclusion that bias played a part.','No evidence indicates bias contributed to this offense.','Some indications exist, but motive remains unresolved.','I am declining to choose. This is separate from 99.'];
+const source='<div class="passage"><h2>The shop window<span class="case-tag">Fictional case</span></h2><blockquote id="text" class="paper"></blockquote></div>';
+const context='<details><summary>How do 88, 99 and deferral differ?</summary><p>For this fictional exercise, 88 means no indication of bias. Use 99 when facts suggest bias but remain inconclusive. A second motive can coexist. A person declining to choose or a model abstaining is a different event. See <a href="Sources.html#guidance">Data Element 8A</a>.</p></details>';
+const cue='<details><summary>Presenter cue</summary><p>Ask what the camera can establish. Look for evidence in each direction. The earlier threat and later remark can both matter. No answer key is attached to this new case.</p></details>';
+const labels=["First call","Review","Evidence","Final call"];
+const buttons=()=>'<div class="choices">'+options.map((s,i)=>'<button data-pick="'+i+'">'+'<span aria-hidden="true" class="num">0'+(i+1)+'</span><span class="choice-copy">'+s+'<span>'+help[i]+'</span></span><span class="forward" aria-hidden="true">→</span></button>').join('')+'</div>';
+function draw(step,title,body){
+ position=step;
+ const isSummary=title==='Review your decisions',isPair=title==='Where word search falls short';
+ document.body.classList.toggle('closing',isSummary);
+ app.dataset.stage=isSummary?'summary':isPair?'pair':String(step);
+ const progress=labels.map((name,i)=>'<li'+(step===i+1?' aria-current="step"':'')+'><span class="seq">0'+(i+1)+'</span><span class="step-title">'+name+'</span></li>').join('');
+ app.innerHTML='<div class="bar"><ol class="progress" aria-label="Fictional rehearsal">'+progress+'</ol><button class="plain" id="reset">Start over</button></div><div class="headline"><h1 tabindex="-1">'+title+'</h1><span class="stage-art" aria-hidden="true"></span></div>'+body;
+ $('reset').onclick=start;
+ if($('text'))$('text').textContent=passage;
+ app.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function picks(fn){
+ for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>fn(options[+b.dataset.pick]);
+}
+let entry=1, run=null, epoch=0;
+function start(){
+ epoch++;entry=1;first=last=mode=raw='';answer=null;run=null;
+ draw(1,'Does the entry fit the report?','<div class="grid"><div>'+source+'<div class="entry"><label for="entry">Fictional starting entry</label><select id="entry"><option value="1">No indication of bias · 88</option><option value="0">Bias contributed</option></select></div><p class="small">Try either starting entry. Neither is an answer key. The prompt excludes this choice.</p>'+context+'</div><div><h2>Make your first call</h2><p>Did bias play a role in the damage, even if another motive was present?</p>'+buttons()+'<p class="small">Practice only. Your decisions stay in this tab unless you save them.</p></div></div>');
+ $('entry').onchange=()=>{entry=Number($('entry').value)};
+ picks(v=>{entry=Number($('entry').value);first=v;choose()});
+}
+function choose(){
+ epoch++;raw=mode=last='';answer=null;run=null;
+ draw(2,'Review both explanations','<div class="grid"><div>'+source+'<p><b>Starting entry</b> &nbsp; '+options[entry]+'</p><p><b>First call</b> &nbsp; '+first+'</p><details id="peek"><summary>View or select the exact prompt</summary><textarea id="prompt" readonly aria-label="Prompt" rows="8"></textarea></details></div><div><h2>Use the saved example</h2><p class="subtle">Replay the saved Codex response from page 3 or use the checklist. This page makes no model calls.</p><div class="row"><button class="primary" id="replay">Replay recorded response</button><button id="skip" class="plain">Checklist only</button></div><p class="small"><a href="example/direct-run.json">Run record</a> · <a href="example/direct-response.json">Raw response</a></p><details id="manual"><summary>Use a separate ChatGPT or Codex chat</summary><p class="small">Use only the fictional prompt. Never paste real reports or personal information. Copy the fixed prompt into a new chat. Use only this fictional input. Paste the JSON below. A separate chat may use your allowance and keep its own history.</p><div class="row"><button id="copy">Copy prompt</button><span class="small" role="status" id="copied"></span></div><p class="space"><label for="paste"><b>Paste only the returned JSON</b></label></p><textarea id="paste" autocomplete="off" placeholder="Only a reply to this fictional prompt" spellcheck="false" maxlength="5000"></textarea><button id="use" class="primary">Check excerpts and open</button></details><div id="alert" role="alert"></div><div class="row"><button id="back" class="plain">Change first call</button></div></div></div>');
+ $('prompt').value=promptText;
+ $('copy').onclick=async()=>{const box=$('copied');try{await navigator.clipboard.writeText(promptText);box.textContent='Prompt copied'}catch{if(box.isConnected){$('peek').open=true;$('prompt').select();box.textContent='Selected. Press Ctrl+C or ⌘C.'}}};
+ $('replay').onclick=()=>openReply(recorded,'Recorded Codex output · Replay',savedRun);
+ $('skip').onclick=()=>{mode='Prepared checklist · No AI output';review()};
+ $('back').onclick=start;
+ $('use').onclick=()=>openReply($('paste').value,'Pasted response · Origin unverified');
+}
+function parse(s){
+ const src=s.trim();
+ if(src.length>5000||!src.startsWith('{')||!src.endsWith('}'))throw Error();
+ const a=JSON.parse(src);
+ // Only one flat object with string keys and string values or the single abstain token.
+ const shape=src.replace(/"(?:[^"\\]|\\.)*"/g,'S').replace(/\s+/g,'');
+ if(shape==='{S:true}'&&a.abstain===true)return a;
+ const keys=['link_quote','link_limit','alternative_quote','alternative_limit','question'];
+ if(shape!=='{S:S,S:S,S:S,S:S,S:S}'||Object.keys(a).length!==5||!keys.every(k=>typeof a[k]==='string'&&a[k].trim()&&a[k].length<=480))throw Error();
+ const spans=[a.link_quote,a.alternative_quote].map(q=>{
+ const i=passage.indexOf(q);
+ if(q.length>100||q.trim()!==q||i<0||i!==passage.lastIndexOf(q))throw Error();
+ return [i,i+q.length]});
+ if(spans[0][0]<spans[1][1]&&spans[1][0]<spans[0][1])throw Error();
+ return a;
+}
+function openReply(s,m,meta=null){
+ try{answer=parse(s)}catch{
+ $('alert').textContent='Cannot show this reply. Use the original JSON only. Each quote must occur once, exactly, without overlap. Keep a failed run separate. Replay or use the checklist to continue.';return}
+ raw=s;mode=m;run=meta;review();
+}
+function evidence(){
+ if(!answer||answer.abstain)return;
+ const box=$('text');box.replaceChildren();let n=0;
+ const spans=[answer.link_quote,answer.alternative_quote].map((q,i)=>({q,i,at:passage.indexOf(q)})).sort((a,b)=>a.at-b.at);
+ for(const {q,i,at} of spans){const tag=document.createElement('mark');tag.textContent=q;tag.className=i?'alt':'link';box.append(passage.slice(n,at),tag);n=at+q.length}
+ box.append(passage.slice(n));
+ for(const k of ['link_limit','alternative_limit','question'])$(k).textContent=answer[k];
+}
+function review(){
+ const note=answer&&!answer.abstain?'<div class="note">Both quotes match the report. Do they support the interpretation?</div><div class="discuss"><b><mark>Possible link</mark></b><p id="link_limit"></p></div><div class="discuss"><b><mark class="alt">Alternative explanation</mark></b><p id="alternative_limit"></p></div><div class="discuss"><b>Question to consider</b><p id="question"></p></div>':(answer?'<div class="note warm">The response abstained. Use the checklist to review the report. No code was assigned.</div>':'')+'<h3>Prepared checklist</h3><ol><li>Which action is at issue?</li><li>What connects the speaker to the act?</li><li>Could two motives coexist?</li><li>Which facts remain missing?</li></ol>';
+ draw(3,'Check the evidence','<div class="grid"><div>'+source+'<p><b>First call</b> &nbsp; '+first+'</p>'+cue+'</div><div><div class="kicker" id="mode">'+mode+'</div>'+note+(answer?'<details><summary>Inspect raw JSON</summary><pre id="raw"></pre></details>':'')+'<p class="small">You make the decision. No code is assigned automatically.</p><div class="row"><button class="primary" id="decide">Make my final call</button><button class="plain" id="again">Change source</button></div></div></div>');
+ evidence();
+ if(answer)$('raw').textContent=raw;
+ if(run){
+  const info=document.createElement('details'), label=document.createElement('summary'), log=document.createElement('pre');
+  label.textContent=mode.includes('replay')?'Inspect saved run':'Inspect this run';log.textContent=JSON.stringify(run,null,2);info.append(label,log);$('raw').parentElement.after(info);
+ }
+ $('decide').onclick=decide;$('again').onclick=choose;
+}
+function decide(){
+ draw(4,'Has your assessment changed?','<div class="grid"><div>'+source+'<p class="kicker">'+mode+'</p><p><b>First call</b> &nbsp; '+first+'</p><button class="plain" id="reread">Read the note again</button>'+context+'</div><div><h2>Keep, revise or defer</h2><p>Weigh the evidence yourself. You can reject the note or leave the question open.</p>'+buttons()+'</div></div>');
+ picks(v=>{last=v;finish()});$('reread').onclick=review;
+}
+function finish(){
+ const disposition=last===options[3]?'You deferred the decision.':last===options[entry]?'You kept the starting entry.':'You proposed a different entry.';
+ draw(4,'Review your decisions','<div class="grid"><div><div class="label">Fictional starting entry</div><h2 class="paper">'+options[entry]+'</h2><div class="label">Your first call</div><h2 class="paper">'+first+'</h2><div class="label">Your final call</div><h2 class="paper">'+last+'</h2><p class="kicker">'+mode+'</p><p>'+(first===last?'You kept your call.':'You changed your call.')+' '+disposition+' No official record changed.</p></div><div><h2>What did the camera establish?</h2><p class="reading">It shows who broke the window. It cannot tell us whether the remark, the earlier threat or both explain why.</p><p class="small">Prepared discussion point. No score, control group or verified answer. A change of mind cannot establish that AI helped.</p><div class="row"><button id="save" class="primary">Save practice review</button><button id="redo" class="plain">Reconsider</button></div><div class="row"><button id="compare" class="plain">Compare two word-search errors</button></div></div></div>');
+ $('compare').onclick=compare;$('redo').onclick=decide;
+ $('save').onclick=()=>{
+  const output={exercise:'Grocer-01',scope:'Fictional practice only. No score, adjudication or change to a record.',starting_entry:options[entry],first_call:first,final_call:last,disposition,source:mode,passage,raw_response:answer?raw:null,run:run||null,check:answer?(answer.abstain?'abstained':'Two distinct literal excerpts found. Reasoning unverified.'):'Checklist only'};
+  const a=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));
+  a.href=url;a.download='Fictional-review.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)
+ };
+}
+function compare(){
+ draw(4,'Where word search falls short','<p class="lead">This prepared example compares a word-search rule with draft labels for two fictional reports. No model evaluated this pair here.</p><div class="grid compare"><div class="paper"><div class="label">R-P &nbsp; / &nbsp; Miss against the key</div><p id="rp"></p><p><b>Word search</b> &nbsp; None &nbsp; · &nbsp; <b>Draft</b> &nbsp; Bias</p><p class="small">The list misses the remark about China. The video links the speaker to the damage.</p></div><div class="paper"><div class="label">T-P &nbsp; / &nbsp; False flag against the key</div><p id="tp"></p><p><b>Word search</b> &nbsp; Bias &nbsp; · &nbsp; <b>Draft</b> &nbsp; None</p><p class="small">“Threatened” triggers the rule. The refill dispute supplies an alternative explanation.</p></div></div><p>Word search matched both sides of 10/24 pairs. All 24 alternatives were longer. These labels are unvalidated and the cases differ in more than motive.</p><div class="row"><a class="button primary" href="Brief.pdf#page=4" target="_blank" rel="noopener">Show the evidence</a><a href="Sources.html#benchmark">Inspect the counts</a><button id="finish" class="plain">Reset rehearsal</button></div>');
+ $('rp').textContent=pair['R-P'];$('tp').textContent=pair['T-P'];$('finish').onclick=start;
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)start()});start();</script></body></html>

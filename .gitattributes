@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.pdf -text
+*.jpg -text
+*.png -text
+*.zip -text
+/Interview/** -text
+/output/** -text
+/docs/assets/** -text
+/docs/example/** -text
+/docs/evidence.json -text
+*.cmd -text whitespace=cr-at-eol

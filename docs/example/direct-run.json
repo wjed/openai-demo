@@ -1,0 +1,24 @@
+{
+  "reply": "{\"link_quote\":\"People from your country do not belong here.\",\"link_limit\":\"The same customer made this remark ten minutes before breaking the window, but the remark alone doesn't establish why.\",\"alternative_quote\":\"If they keep my money, I will break their window.\",\"alternative_limit\":\"The customer sent this threat before requesting the refund, so a financial grievance could have played a role alongside bias.\",\"question\":\"What, if anything, did the customer say or do during the intervening ten minutes?\"}",
+  "run": {
+    "case": "Grocer-01",
+    "requested_model": "gpt-6.2-sol",
+    "client": "codex-cli 0.180.0-alpha.5.1",
+    "started_utc": "2026-12-26T23:26:03+00:00",
+    "prompt_sha256": "402c5f86a3c12d83e260a939d30b7925bee967b48b93f91803d3940178a56d07",
+    "attempts_by_app": 1,
+    "scope": "Fictional demonstration. No judgment, benchmark score or proof of model identity.",
+    "finished_utc": "2026-12-26T23:26:07+00:00",
+    "reply_sha256": "01882a33ee98cf74b8c14e03b31dd3d4aece77cdd5eafa4f33ccb066398047a1",
+    "spans_zero_based_end_exclusive": {
+      "link_quote": [
+        47,
+        91
+      ],
+      "alternative_quote": [
+        246,
+        295
+      ]
+    }
+  }
+}

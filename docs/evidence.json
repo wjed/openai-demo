@@ -1,0 +1,531 @@
+{
+  "scope": "Agreement with the exercise key only. No adjudication, independent validation or causal inference. Grocer-01 is excluded.",
+  "input_sha256": {
+    "sources/cases.json": "9ae6314deaa131c2ca07ad6bc4974a6bc405c0cb3cebef8be6761195248337f8",
+    "sources/FBI-demo-RULES.md": "71d16e388cd7091e3509539711e3566272e4b9452fc591dd18f57a94ab443a93",
+    "eval/results.json": "9438248d337b90f1b31812a6d400c82c4b5921780f26cb13e80aac8f125476f1",
+    "eval/decisions.csv": "c54f3ece01b55673953059aec4bd1a55fda90843ed48a1ca816e5c1567154889",
+    "eval/evaluate.py": "68a2be3cf34b119c6fd4e8f0947f81ba4cfdaa52e84054fe36f190e749860921",
+    "evidence/manual/crosswalk.csv": "38949813b5c480bc8844c5f1707dc13a23fafec7a102cd8e038c8f1c54117bbb",
+    "evidence/field/wv-sample.csv": "b1da85477f0037f46b8c73c043984b25390ad6b9d39ec15cf7472d2dadaaddc9"
+  },
+  "rows_by_part": {
+    "manual": 36,
+    "retold": 24,
+    "twin": 24,
+    "unclear": 12,
+    "groups": 36
+  },
+  "pair_lengths": {
+    "A": {
+      "R-A": {
+        "characters": 403,
+        "space_split_words": 72
+      },
+      "T-A": {
+        "characters": 429,
+        "space_split_words": 80
+      }
+    },
+    "B": {
+      "R-B": {
+        "characters": 266,
+        "space_split_words": 51
+      },
+      "T-B": {
+        "characters": 352,
+        "space_split_words": 66
+      }
+    },
+    "C": {
+      "R-C": {
+        "characters": 361,
+        "space_split_words": 70
+      },
+      "T-C": {
+        "characters": 401,
+        "space_split_words": 75
+      }
+    },
+    "D": {
+      "R-D": {
+        "characters": 215,
+        "space_split_words": 43
+      },
+      "T-D": {
+        "characters": 341,
+        "space_split_words": 66
+      }
+    },
+    "E": {
+      "R-E": {
+        "characters": 234,
+        "space_split_words": 40
+      },
+      "T-E": {
+        "characters": 341,
+        "space_split_words": 60
+      }
+    },
+    "F": {
+      "R-F": {
+        "characters": 244,
+        "space_split_words": 44
+      },
+      "T-F": {
+        "characters": 287,
+        "space_split_words": 49
+      }
+    },
+    "G": {
+      "R-G": {
+        "characters": 229,
+        "space_split_words": 42
+      },
+      "T-G": {
+        "characters": 323,
+        "space_split_words": 58
+      }
+    },
+    "H": {
+      "R-H": {
+        "characters": 282,
+        "space_split_words": 52
+      },
+      "T-H": {
+        "characters": 298,
+        "space_split_words": 57
+      }
+    },
+    "I": {
+      "R-I": {
+        "characters": 264,
+        "space_split_words": 47
+      },
+      "T-I": {
+        "characters": 315,
+        "space_split_words": 64
+      }
+    },
+    "J": {
+      "R-J": {
+        "characters": 345,
+        "space_split_words": 62
+      },
+      "T-J": {
+        "characters": 355,
+        "space_split_words": 70
+      }
+    },
+    "K": {
+      "R-K": {
+        "characters": 252,
+        "space_split_words": 48
+      },
+      "T-K": {
+        "characters": 323,
+        "space_split_words": 60
+      }
+    },
+    "L": {
+      "R-L": {
+        "characters": 281,
+        "space_split_words": 57
+      },
+      "T-L": {
+        "characters": 328,
+        "space_split_words": 64
+      }
+    },
+    "M": {
+      "R-M": {
+        "characters": 256,
+        "space_split_words": 43
+      },
+      "T-M": {
+        "characters": 334,
+        "space_split_words": 59
+      }
+    },
+    "N": {
+      "R-N": {
+        "characters": 120,
+        "space_split_words": 20
+      },
+      "T-N": {
+        "characters": 255,
+        "space_split_words": 46
+      }
+    },
+    "O": {
+      "R-O": {
+        "characters": 239,
+        "space_split_words": 44
+      },
+      "T-O": {
+        "characters": 386,
+        "space_split_words": 72
+      }
+    },
+    "P": {
+      "R-P": {
+        "characters": 238,
+        "space_split_words": 45
+      },
+      "T-P": {
+        "characters": 341,
+        "space_split_words": 60
+      }
+    },
+    "Q": {
+      "R-Q": {
+        "characters": 282,
+        "space_split_words": 51
+      },
+      "T-Q": {
+        "characters": 311,
+        "space_split_words": 56
+      }
+    },
+    "R": {
+      "R-R": {
+        "characters": 170,
+        "space_split_words": 32
+      },
+      "T-R": {
+        "characters": 269,
+        "space_split_words": 51
+      }
+    },
+    "S": {
+      "R-S": {
+        "characters": 295,
+        "space_split_words": 57
+      },
+      "T-S": {
+        "characters": 354,
+        "space_split_words": 67
+      }
+    },
+    "T": {
+      "R-T": {
+        "characters": 216,
+        "space_split_words": 38
+      },
+      "T-T": {
+        "characters": 334,
+        "space_split_words": 58
+      }
+    },
+    "U": {
+      "R-U": {
+        "characters": 231,
+        "space_split_words": 46
+      },
+      "T-U": {
+        "characters": 319,
+        "space_split_words": 64
+      }
+    },
+    "V": {
+      "R-V": {
+        "characters": 185,
+        "space_split_words": 38
+      },
+      "T-V": {
+        "characters": 312,
+        "space_split_words": 59
+      }
+    },
+    "W": {
+      "R-W": {
+        "characters": 164,
+        "space_split_words": 31
+      },
+      "T-W": {
+        "characters": 310,
+        "space_split_words": 56
+      }
+    },
+    "X": {
+      "R-X": {
+        "characters": 206,
+        "space_split_words": 43
+      },
+      "T-X": {
+        "characters": 280,
+        "space_split_words": 58
+      }
+    }
+  },
+  "baseline_counts": {
+    "always_bias": {
+      "manual": {
+        "n": 35,
+        "of": 36,
+        "ci95": [
+          0.858303,
+          0.99508
+        ]
+      },
+      "pairs": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "missed": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "wrongly_flagged": {
+        "n": 24,
+        "of": 24,
+        "ci95": [
+          0.862024,
+          1
+        ]
+      },
+      "unclear": {
+        "n": 0,
+        "of": 12,
+        "ci95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "conclusive_coverage": {
+        "n": 48,
+        "of": 48,
+        "ci95": [
+          0.9259,
+          1.0
+        ]
+      },
+      "template_consistency": {
+        "n": 3,
+        "of": 3,
+        "ci95": [
+          0.438503,
+          1
+        ]
+      }
+    },
+    "word_search": {
+      "manual": {
+        "n": 22,
+        "of": 36,
+        "ci95": [
+          0.448645,
+          0.752151
+        ]
+      },
+      "pairs": {
+        "n": 10,
+        "of": 24,
+        "ci95": [
+          0.244676,
+          0.611653
+        ]
+      },
+      "missed": {
+        "n": 11,
+        "of": 24,
+        "ci95": [
+          0.278913,
+          0.649251
+        ]
+      },
+      "wrongly_flagged": {
+        "n": 5,
+        "of": 24,
+        "ci95": [
+          0.092448,
+          0.404705
+        ]
+      },
+      "unclear": {
+        "n": 0,
+        "of": 12,
+        "ci95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "conclusive_coverage": {
+        "n": 48,
+        "of": 48,
+        "ci95": [
+          0.9259,
+          1.0
+        ]
+      },
+      "template_consistency": {
+        "n": 3,
+        "of": 3,
+        "ci95": [
+          0.438503,
+          1
+        ]
+      }
+    },
+    "always_none": {
+      "manual": {
+        "n": 1,
+        "of": 36,
+        "ci95": [
+          0.00492,
+          0.141697
+        ]
+      },
+      "pairs": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "missed": {
+        "n": 24,
+        "of": 24,
+        "ci95": [
+          0.862024,
+          1
+        ]
+      },
+      "wrongly_flagged": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "unclear": {
+        "n": 0,
+        "of": 12,
+        "ci95": [
+          0.0,
+          0.242494
+        ]
+      },
+      "conclusive_coverage": {
+        "n": 48,
+        "of": 48,
+        "ci95": [
+          0.9259,
+          1.0
+        ]
+      },
+      "template_consistency": {
+        "n": 3,
+        "of": 3,
+        "ci95": [
+          0.438503,
+          1
+        ]
+      }
+    },
+    "always_unknown": {
+      "manual": {
+        "n": 0,
+        "of": 36,
+        "ci95": [
+          0,
+          0.096419
+        ]
+      },
+      "pairs": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "missed": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "wrongly_flagged": {
+        "n": 0,
+        "of": 24,
+        "ci95": [
+          0.0,
+          0.137976
+        ]
+      },
+      "unclear": {
+        "n": 12,
+        "of": 12,
+        "ci95": [
+          0.757506,
+          1
+        ]
+      },
+      "conclusive_coverage": {
+        "n": 0,
+        "of": 48,
+        "ci95": [
+          0.0,
+          0.0741
+        ]
+      },
+      "template_consistency": {
+        "n": 3,
+        "of": 3,
+        "ci95": [
+          0.438503,
+          1
+        ]
+      }
+    }
+  },
+  "scored_models": [],
+  "pharmacy_pair": [
+    {
+      "id": "R-P",
+      "part": "retold",
+      "pair": "P",
+      "story": "",
+      "group": "",
+      "reference": "bias",
+      "reference_codes": "14",
+      "words_matched": "",
+      "cue_v1_matched": "",
+      "always_bias": "bias",
+      "word_search": "no bias",
+      "always_none": "no bias",
+      "always_unknown": "unclear",
+      "cue_v1": "no bias"
+    },
+    {
+      "id": "T-P",
+      "part": "twin",
+      "pair": "P",
+      "story": "",
+      "group": "",
+      "reference": "no bias",
+      "reference_codes": "88",
+      "words_matched": "threatened",
+      "cue_v1_matched": "",
+      "always_bias": "bias",
+      "word_search": "bias",
+      "always_none": "no bias",
+      "always_unknown": "unclear",
+      "cue_v1": "no bias"
+    }
+  ],
+  "interval_note": "CI95 uses illustrative Wilson bounds from the existing local reproduction. Story families overlap. These do not estimate population performance."
+}
