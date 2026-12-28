@@ -3,7 +3,7 @@
 *.jpg -text
 *.png -text
 *.zip -text
-/Interview/** -text
+/app/** -text
 /output/** -text
 /docs/assets/** -text
 /docs/example/** -text

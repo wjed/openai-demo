@@ -1,36 +1,30 @@
 # Reviewing Hate Crime Reports with AI
 
-[Open the site](https://wjed.github.io/openai-demo/) · [Try the demo](https://wjed.github.io/openai-demo/Demo.html) · [Read the brief](https://wjed.github.io/openai-demo/Brief.pdf) · [Presenter guide](https://wjed.github.io/openai-demo/Presenter.html)
+[Explore the case study](https://wjed.github.io/openai-demo/) · [Review the case](https://wjed.github.io/openai-demo/Demo.html) · [Read the brief](https://wjed.github.io/openai-demo/Brief.pdf) · [Evidence and methods](https://wjed.github.io/openai-demo/Sources.html)
 
-A fictional case takes about three minutes. A customer breaks a shop window after a dispute over a refund. The same customer made a remark about the grocer’s country shortly before the damage. What evidence supports a bias motive? What else could explain the damage?
+A customer breaks a shop window after a dispute over a refund. Ten minutes before the damage, the customer made a remark about the grocer’s country. Could both motives have played a part?
 
-Make an initial call, inspect a recorded Codex response or use a checklist, then decide whether to keep, revise or defer your assessment. The app highlights exact passages so you can check the reasoning. The reviewer makes every decision.
+Read the fictional report, make an initial assessment and compare it with a recorded AI response or a checklist. The app verifies the quoted text. You decide what the evidence supports. No decision changes an official record.
 
-## What the prototype shows
+## Evidence and limits
 
-- **Public site.** The replay runs in your browser. There is no model connection on GitHub Pages. You can also use the fixed fictional prompt in a separate chat and paste its JSON response. Only use the included example. Never enter real reports, names or private data.
-- **Recorded run.** The local launcher requested GPT-6.2 Sol through Codex. The serving snapshot was unavailable. [Prompt](Interview/example/prompt.txt) · [Response](Interview/example/direct-response.json) · [Run record](Interview/example/direct-run.json) · [Test notes](output/Interview-QA.md)
-- **Study proposal.** I propose a 90-day comparison of guidance and a checklist with or without an AI note. The study has not run. The historical exercise has draft labels and a length shortcut. The 132-case model scores remain blank. [Evidence and limits](https://wjed.github.io/openai-demo/Sources.html)
+The original request specified GPT-6.2 Sol through Codex. The exact serving snapshot was unavailable. The [response](app/example/direct-response.json) and [record](app/example/direct-run.json) are preserved. The [template for new responses](app/example/review.txt) uses a revised opening sentence and the same fictional passage. Its hash differs from the original input hash in the record.
 
-## Running locally
+The [proposed study](https://wjed.github.io/openai-demo/Sources.html#study) would compare two groups using the same guidance and checklist, with only one group seeing an AI note. The study has not run. The historical benchmark has unvalidated labels and a length shortcut. The 132-case model scores remain blank.
 
-Download the [Windows and offline package](https://github.com/wjed/openai-demo/raw/main/output/Interview.zip) and extract it, or use the `Interview` folder from a clone.
+## Local version
 
-1. For the offline version, open `Presenter.html` and choose **Try the demo**. Make your first call and select **Replay recorded response**.
-2. For an optional fresh response on Windows, use an existing Python 3.10+ installation and a Codex CLI signed in with your own ChatGPT account. Review [the launcher](Interview/live_demo.py), open `Start Demo.cmd`, and keep its console open. Choose **Try the demo**, make a first call, then choose **Run with Codex**. Internet and your plan allowance are required. Access varies by account and CLI version.
-3. The launcher binds to loopback for up to 30 minutes. It permits one fixed fictional request per launch. It does not accept report text from the browser. Close the console to stop it. A reset clears practice choices. It cannot recall a sent request or remove downloaded files.
+The website runs entirely in the browser and makes no model requests. Use only the included fictional example. Never enter real reports or personal data.
 
-To check the local dependencies without requesting a model response, run `& ".\Start Demo.cmd" check` from PowerShell in the extracted folder.
+The [downloadable edition](https://github.com/wjed/openai-demo/raw/main/output/Reporting-Review.zip) also works offline. Extract the ZIP and open `index.html`. For a new response on Windows, [the optional launcher](app/live_demo.py) uses Python 3.10+ and a Codex CLI already signed in with your own ChatGPT account. Open `Start Demo.cmd` and choose **Run with Codex** after the initial assessment. It uses internet and your plan allowance. The temporary loopback session accepts one fixed request per launch and stops after 30 minutes or when the console closes.
 
-## Publishing
+## Development
 
-GitHub Pages serves `docs/` on `main`. After editing the presentation in `Interview/` or the landing page in `web/`, run these commands from the repository root and commit the regenerated site.
+The application source is in `app/`. The static GitHub Pages build in `docs/` omits the local launcher and live request code. Use Python 3 to regenerate the site and ZIP, then verify the assets and recorded response.
 
 ```sh
 python build_site.py
 python build_site.py --check
 ```
 
-The build uses the Python standard library and an explicit list of static assets. It removes launcher controls and the live request code from the hosted demo. The Windows package and run notes are separate downloads in the repository.
-
-Independent project by Will Jedrzejczak. The case is synthetic. The exercise does not establish accuracy, fairness or readiness for use. Inter and Inter Display are bundled under the [SIL Open Font License](Interview/assets/OFL-inter.txt).
+Independent case study by Will Jedrzejczak. Inter and Inter Display are included under the [SIL Open Font License](app/assets/OFL-inter.txt).
